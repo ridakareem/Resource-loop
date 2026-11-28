@@ -75,25 +75,41 @@ const qs = (params) => {
 const toForm = ({ photo, ...fields }) => {
   const f = new FormData();
   Object.entries(fields).forEach(([k, v]) => v != null && f.append(k, v));
-  if (photo instanceof File) f.append("photo", photo);
+  if (photo instanceof File) f.append("image", photo);
   return f;
 };
-
+const mapResource = (r) => ({
+  ...r,
+  photo_url: r.photo_signed_url || null,
+  created_at: r.createdAt,
+});
 export const realApi = {
   auth: {
-    login: (b) => http("/auth/login", { method: "POST", body: b }),
-    signup: (b) => http("/auth/signup", { method: "POST", body: b }),
-    me: () => http("/auth/me"),
+    login: async (b) => {
+      const data = await http("/auth/login", { method: "POST", body: b });
+      return { token: data.session.accessToken, user: data.user };
+    },
+    signup: async (b) => {
+      await http("/auth/signup", { method: "POST", body: b });
+      return realApi.auth.login({ email: b.email, password: b.password });
+    },
+    me: async () => (await http("/auth/me")).user,
   },
   profile: {
     update: (b) => http("/users/me", { method: "PUT", body: b }),
   },
   resources: {
-    list: (params) => http(`/resources${qs(params)}`),
-    mine: () => http("/resources/mine"),
-    get: (id) => http(`/resources/${id}`),
-    create: (data) => http("/resources", { method: "POST", form: toForm(data) }),
-    update: (id, data) => http(`/resources/${id}`, { method: "PUT", form: toForm(data) }),
+    list: async ({ q, category } = {}) => {
+      const data = await http(`/resources${qs({ search: q, category })}`);
+      return data.resources.map(mapResource);
+    },
+    mine: async () =>
+      (await http("/users/me/resources")).resources.map(mapResource),
+    get: async (id) => mapResource((await http(`/resources/${id}`)).resource),
+    create: async (data) =>
+      mapResource((await http("/resources", { method: "POST", form: toForm(data) })).resource),
+    update: async (id, data) =>
+      mapResource((await http(`/resources/${id}`, { method: "PUT", form: toForm(data) })).resource),
     remove: (id) => http(`/resources/${id}`, { method: "DELETE" }),
   },
   requests: {
