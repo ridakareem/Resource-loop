@@ -1,7 +1,7 @@
 import {
   supabase, OWNER_COLUMN, STATUS,
   sendSuccess, sendError, handleServerError,
-  getUserId, isValidId, isNonEmptyString,
+  getUserId, isValidId, isNonEmptyString,withMentorshipDetails,
 } from '../utils/common.js';
 
 // POST /api/mentorship-requests
@@ -50,7 +50,7 @@ export const getSentMentorshipRequests = async (req, res) => {
       .from('mentorship_requests').select('*').eq('mentee_id', userId)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    return sendSuccess(res, 200, 'Sent mentorship requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Sent mentorship requests fetched successfully', await withMentorshipDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getSentMentorshipRequests');
   }
@@ -71,7 +71,7 @@ export const getReceivedMentorshipRequests = async (req, res) => {
       .order('created_at', { ascending: false });
     if (error) throw error;
 
-    return sendSuccess(res, 200, 'Received mentorship requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Received mentorship requests fetched successfully', await withMentorshipDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getReceivedMentorshipRequests');
   }

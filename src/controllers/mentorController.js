@@ -1,7 +1,7 @@
 import {
   supabase, OWNER_COLUMN, STATUS,
   sendSuccess, sendError, handleServerError,
-  getUserId, isValidId, isNonEmptyString,
+  getUserId, isValidId, isNonEmptyString,withMentorUsers,
 } from '../utils/common.js';
 
 // Validates expertise / bio / availability. `partial` = PUT may send only some fields.
@@ -78,7 +78,7 @@ export const getAllMentors = async (req, res) => {
   try {
     const { data, error } = await supabase.from('mentors').select('*').order('id', { ascending: false });
     if (error) throw error;
-    return sendSuccess(res, 200, 'Mentors fetched successfully', data);
+    return sendSuccess(res, 200, 'Mentors fetched successfully', await withMentorUsers(data));
   } catch (err) {
     return handleServerError(res, err, 'getAllMentors');
   }

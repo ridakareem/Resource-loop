@@ -85,8 +85,18 @@ const mapResource = (r) => ({
 });
 const mapRequest = (q) => ({
   ...q,
-  resource: { id: q.resource_id },
-  requester: { id: q.requester_id },
+  resource: q.resource || { id: q.resource_id },
+  requester: q.requester || { id: q.requester_id },
+});
+const mapMentor = (m) => ({
+  ...m,
+  subject: m.expertise,
+  user: { ...(m.user || {}), id: m.user_id },
+});
+const mapMentorshipRequest = (q) => ({
+  ...q,
+  mentor: q.mentor || { id: q.mentor_id },
+  requester: q.requester || { id: q.mentee_id },
 });
 export const realApi = {
   auth: {
@@ -129,17 +139,37 @@ export const realApi = {
       http(`/requests/${id}/status`, { method: "PATCH", body: { status } }),
   },
   mentors: {
-    list: (params) => http(`/mentors${qs(params)}`),
-    mine: () => http("/mentors/mine"),
-    offer: (b) => http("/mentors", { method: "POST", body: b }),
+    list: async ({ q } = {}) => {
+      const all = (await http("/mentors")).map(mapMentor);
+      const t = (q || "").trim().toLowerCase();
+      return t
+        ? all.filter((m) => `${m.subject} ${m.user?.name || ""}`.toLowerCase().includes(t))
+        : all;
+    },
+    mine: async () => {
+      const me = await http("/auth/me");
+      const all = (await http("/mentors")).map(mapMentor);
+      return all.filter((m) => m.user_id === me.user.id);
+    },
+    offer: (b) =>
+      http("/mentors", {
+        method: "POST",
+        body: { expertise: b.subject, bio: b.bio, availability: b.availability },
+      }),
     remove: (id) => http(`/mentors/${id}`, { method: "DELETE" }),
   },
   mentorship: {
-    request: (mentorId, message) =>
-      http(`/mentors/${mentorId}/requests`, { method: "POST", body: { message } }),
-    sent: () => http("/mentorship-requests/sent"),
-    received: () => http("/mentorship-requests/received"),
+    request: async (mentorId, message) =>
+      mapMentorshipRequest(
+        await http("/mentorship-requests", {
+          method: "POST",
+          body: { mentor_id: mentorId, message },
+        })
+      ),
+    sent: async () => (await http("/mentorship-requests")).map(mapMentorshipRequest),
+    received: async () =>
+      (await http("/mentorship-requests/received")).map(mapMentorshipRequest),
     respond: (id, status) =>
-      http(`/mentorship-requests/${id}`, { method: "PATCH", body: { status } }),
+      http(`/mentorship-requests/${id}/status`, { method: "PATCH", body: { status } }),
   },
 };

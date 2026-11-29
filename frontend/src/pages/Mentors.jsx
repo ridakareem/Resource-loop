@@ -54,7 +54,7 @@ export default function Mentors() {
     try {
       await api.mentorship.request(target.id, message.trim());
       setAsked((s) => new Set(s).add(target.id));
-      toast(`Request sent to ${target.user?.name.split(" ")[0]}.`);
+      toast(`Request sent to ${target.user?.name?.split(" ")[0] ?? "the mentor"}.`);
       setTarget(null);
       setMessage("");
     } catch (err) {
@@ -141,7 +141,7 @@ export default function Mentors() {
         )}
       </div>
 
-      <Modal open={Boolean(target)} onClose={() => setTarget(null)} title={`Ask ${target?.user?.name.split(" ")[0] ?? ""} for help`}>
+      <Modal open={Boolean(target)} onClose={() => setTarget(null)} title={`Ask ${target?.user?.name?.split(" ")[0] ?? "the mentor"} for help`}>
         <form onSubmit={sendRequest} className="space-y-5">
           <p className="text-sm text-ink-soft">Subject: <span className="font-semibold text-ink">{target?.subject}</span></p>
           <Field label="Your message" hint="What do you want help with, and by when?">

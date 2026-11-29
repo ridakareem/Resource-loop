@@ -1,7 +1,7 @@
 import {
   supabase, OWNER_COLUMN, STATUS,
   sendSuccess, sendError, handleServerError,
-  getUserId, isValidId, isNonEmptyString,
+  getUserId, isValidId, isNonEmptyString,withRequestDetails,
 } from '../utils/common.js';
 
 // POST /api/requests
@@ -56,7 +56,7 @@ export const getMyRequests = async (req, res) => {
       .from('requests').select('*').eq('requester_id', userId)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    return sendSuccess(res, 200, 'Your requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Your requests fetched successfully', await withRequestDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getMyRequests');
   }
@@ -79,7 +79,7 @@ export const getReceivedRequests = async (req, res) => {
       .order('created_at', { ascending: false });
     if (error) throw error;
 
-    return sendSuccess(res, 200, 'Received requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Received requests fetched successfully', await withRequestDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getReceivedRequests');
   }
