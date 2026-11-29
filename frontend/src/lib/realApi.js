@@ -83,6 +83,11 @@ const mapResource = (r) => ({
   photo_url: r.photo_signed_url || null,
   created_at: r.createdAt,
 });
+const mapRequest = (q) => ({
+  ...q,
+  resource: { id: q.resource_id },
+  requester: { id: q.requester_id },
+});
 export const realApi = {
   auth: {
     login: async (b) => {
@@ -112,12 +117,16 @@ export const realApi = {
       mapResource((await http(`/resources/${id}`, { method: "PUT", form: toForm(data) })).resource),
     remove: (id) => http(`/resources/${id}`, { method: "DELETE" }),
   },
-  requests: {
-    create: (resourceId, message) =>
-      http(`/resources/${resourceId}/requests`, { method: "POST", body: { message } }),
-    sent: () => http("/requests/sent"),
-    received: () => http("/requests/received"),
-    respond: (id, status) => http(`/requests/${id}`, { method: "PATCH", body: { status } }),
+ requests: {
+    create: async (resourceId, message) =>
+      mapRequest(await http("/requests", {
+        method: "POST",
+        body: { resource_id: resourceId, message: message || undefined },
+      })),
+    sent: async () => (await http("/requests")).map(mapRequest),
+    received: async () => (await http("/requests/received")).map(mapRequest),
+    respond: (id, status) =>
+      http(`/requests/${id}/status`, { method: "PATCH", body: { status } }),
   },
   mentors: {
     list: (params) => http(`/mentors${qs(params)}`),
