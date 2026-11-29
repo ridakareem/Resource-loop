@@ -1,10 +1,11 @@
-const {
-  supabase, STATUS, sendSuccess, sendError, handleServerError,
-  getUserId, isValidId, isNonEmptyString,
-} = require('../utils/common');
+import {
+  supabase, OWNER_COLUMN, STATUS,
+  sendSuccess, sendError, handleServerError,
+  getUserId, isValidId, isNonEmptyString,withMentorshipDetails,
+} from '../utils/common.js';
 
 // POST /api/mentorship-requests
-exports.createMentorshipRequest = async (req, res) => {
+export const createMentorshipRequest = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { mentor_id, message } = req.body || {};
@@ -42,21 +43,21 @@ exports.createMentorshipRequest = async (req, res) => {
 };
 
 // GET /api/mentorship-requests  (sent by me)
-exports.getSentMentorshipRequests = async (req, res) => {
+export const getSentMentorshipRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { data, error } = await supabase
       .from('mentorship_requests').select('*').eq('mentee_id', userId)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    return sendSuccess(res, 200, 'Sent mentorship requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Sent mentorship requests fetched successfully', await withMentorshipDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getSentMentorshipRequests');
   }
 };
 
 // GET /api/mentorship-requests/received  (sent to me as mentor)
-exports.getReceivedMentorshipRequests = async (req, res) => {
+export const getReceivedMentorshipRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -70,14 +71,14 @@ exports.getReceivedMentorshipRequests = async (req, res) => {
       .order('created_at', { ascending: false });
     if (error) throw error;
 
-    return sendSuccess(res, 200, 'Received mentorship requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Received mentorship requests fetched successfully', await withMentorshipDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getReceivedMentorshipRequests');
   }
 };
 
 // PATCH /api/mentorship-requests/:id/status
-exports.updateMentorshipRequestStatus = async (req, res) => {
+export const updateMentorshipRequestStatus = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { id } = req.params;

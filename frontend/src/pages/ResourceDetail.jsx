@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { categoryLabel, timeAgo, yearLabel } from "../lib/constants";
+import { categoryLabel, timeAgo } from "../lib/constants";
 import Avatar from "../components/Avatar";
 import CategoryArt from "../components/CategoryArt";
 import Modal from "../components/Modal";
@@ -103,7 +103,6 @@ export default function ResourceDetail() {
             <Avatar name={r.owner?.name} size="h-12 w-12 text-base" />
             <div className="min-w-0">
               <p className="font-bold">{r.owner?.name}</p>
-              <p className="truncate text-sm text-ink-soft">{r.owner?.department}, {yearLabel(r.owner?.year)}</p>
             </div>
           </div>
 

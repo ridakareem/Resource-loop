@@ -15,8 +15,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
-  const onLogout = async () => {
-    await logout();
+  const onLogout = () => {
+    logout();
     close();
     navigate("/");
   };

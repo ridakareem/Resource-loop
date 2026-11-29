@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import CategoryArt from "./CategoryArt";
-import { categoryLabel, timeAgo, yearLabel } from "../lib/constants";
+import { categoryLabel, timeAgo } from "../lib/constants";
 
 export default function ResourceCard({ resource: r }) {
   return (
@@ -23,8 +23,7 @@ export default function ResourceCard({ resource: r }) {
         <h3 className="mt-3 line-clamp-2 text-lg font-bold leading-snug group-hover:text-cobalt">{r.title}</h3>
         <div className="mt-auto border-t border-dashed border-line pt-4 text-sm text-ink-soft">
           <p className="truncate font-medium text-ink">{r.owner?.name}</p>
-          <p className="truncate">{r.owner?.department}</p>
-          <p className="truncate">{yearLabel(r.owner?.year)}, listed {timeAgo(r.created_at)}</p>
+          <p className="truncate">Listed {timeAgo(r.created_at)}</p>
         </div>
       </div>
     </Link>
