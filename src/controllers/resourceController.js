@@ -211,7 +211,7 @@ export const createResource = async (req, res, next) => {
  */
 export const getAllResources = async (req, res, next) => {
   try {
-    const client = req.userClient || supabaseAdmin;
+    const client = supabaseAdmin;
 
     // 1. Initialize query on available resources, joining safe owner details.
     //    Column names below are fixed. User input is only bound as filter values.
@@ -309,7 +309,7 @@ export const getResourceById = async (req, res, next) => {
       throw new ApiError(400, 'Invalid resource ID. Must be a valid UUID.');
     }
 
-    const client = req.userClient || supabaseAdmin;
+    const client = supabaseAdmin;
 
     // 2. Fetch resource by id with owner details
     const { data: resource, error } = await client

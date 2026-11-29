@@ -103,7 +103,7 @@ export default function ResourceDetail() {
             <Avatar name={r.owner?.name} size="h-12 w-12 text-base" />
             <div className="min-w-0">
               <p className="font-bold">{r.owner?.name}</p>
-              <p className="truncate text-sm text-ink-soft">{r.owner?.department}, {yearLabel(r.owner?.year)}</p>
+              <p className="truncate text-sm text-ink-soft">{[r.owner?.department, r.owner?.year ? yearLabel(r.owner.year) : null].filter(Boolean).join(", ") || r.owner?.location}</p>
             </div>
           </div>
 
