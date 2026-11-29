@@ -24,7 +24,7 @@ export default function ResourceCard({ resource: r }) {
         <div className="mt-auto border-t border-dashed border-line pt-4 text-sm text-ink-soft">
           <p className="truncate font-medium text-ink">{r.owner?.name}</p>
           <p className="truncate">{r.owner?.department}</p>
-          <p className="truncate">{yearLabel(r.owner?.year)}, listed {timeAgo(r.created_at)}</p>
+          <p className="truncate">{r.owner?.year ? `${yearLabel(r.owner.year)}, listed` : "Listed"} {timeAgo(r.created_at)}</p>
         </div>
       </div>
     </Link>

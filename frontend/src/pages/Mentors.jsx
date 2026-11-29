@@ -118,7 +118,7 @@ export default function Mentors() {
                     <Avatar name={m.user?.name} />
                     <div className="min-w-0">
                       <p className="font-bold">{m.user?.name}</p>
-                      <p className="truncate text-sm text-ink-soft">{m.user?.department}, {yearLabel(m.user?.year)}</p>
+                      <p className="truncate text-sm text-ink-soft">{[m.user?.department, m.user?.year ? yearLabel(m.user.year) : null].filter(Boolean).join(", ")}</p>
                     </div>
                   </div>
                   <p className="mt-4 leading-relaxed text-ink/85">{m.bio}</p>
