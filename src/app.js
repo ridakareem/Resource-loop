@@ -9,6 +9,7 @@ import userRoutes from './routes/userRoutes.js';
 import resourceRoutes from './routes/resourceRoutes.js';
 import notFoundHandler from './middlewares/notFound.js';
 import errorHandler from './middlewares/errorHandler.js';
+import requestRoutes from './routes/requestRoutes.js';
 
 const app = express();
 
@@ -51,7 +52,7 @@ app.use('/api/users', userRoutes);
 
 // 8. Direct /api/resources routes (POST /api/resources)
 app.use('/api/resources', resourceRoutes);
-
+app.use('/api/requests', requestRoutes);
 // 9. API v1 Router (/api/v1/health, /api/v1/auth, /api/v1/users, /api/v1/resources)
 app.use('/api/v1', apiRoutes);
 

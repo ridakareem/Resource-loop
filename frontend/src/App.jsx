@@ -13,6 +13,7 @@ import Profile from "./pages/Profile";
 import Mentors from "./pages/Mentors";
 import NotFound from "./pages/NotFound";
 
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {

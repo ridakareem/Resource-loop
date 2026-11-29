@@ -1,11 +1,11 @@
-const {
+import {
   supabase, OWNER_COLUMN, STATUS,
   sendSuccess, sendError, handleServerError,
   getUserId, isValidId, isNonEmptyString,
-} = require('../utils/common');
+} from '../utils/common.js';
 
 // POST /api/requests
-exports.createRequest = async (req, res) => {
+export const createRequest = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { resource_id, message } = req.body || {};
@@ -49,7 +49,7 @@ exports.createRequest = async (req, res) => {
 };
 
 // GET /api/requests  (requests made by me)
-exports.getMyRequests = async (req, res) => {
+export const getMyRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { data, error } = await supabase
@@ -63,7 +63,7 @@ exports.getMyRequests = async (req, res) => {
 };
 
 // GET /api/requests/received  (requests for resources I own)
-exports.getReceivedRequests = async (req, res) => {
+export const getReceivedRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -86,7 +86,7 @@ exports.getReceivedRequests = async (req, res) => {
 };
 
 // PATCH /api/requests/:id/status
-exports.updateRequestStatus = async (req, res) => {
+export const updateRequestStatus = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { id } = req.params;
