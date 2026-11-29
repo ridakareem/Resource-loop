@@ -1,7 +1,8 @@
-const {
-  supabase, sendSuccess, sendError, handleServerError,
+import {
+  supabase, OWNER_COLUMN, STATUS,
+  sendSuccess, sendError, handleServerError,
   getUserId, isValidId, isNonEmptyString,
-} = require('../utils/common');
+} from '../utils/common.js';
 
 // Validates expertise / bio / availability. `partial` = PUT may send only some fields.
 const validateMentorBody = (body = {}, partial = false) => {
@@ -33,7 +34,7 @@ const validateMentorBody = (body = {}, partial = false) => {
 };
 
 // POST /api/mentors
-exports.registerMentor = async (req, res) => {
+export const registerMentor = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { errors, out } = validateMentorBody(req.body, false);
@@ -55,7 +56,7 @@ exports.registerMentor = async (req, res) => {
 };
 
 // PUT /api/mentors/me
-exports.updateMyMentorProfile = async (req, res) => {
+export const updateMyMentorProfile = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { errors, out } = validateMentorBody(req.body, true);
@@ -73,7 +74,7 @@ exports.updateMyMentorProfile = async (req, res) => {
 };
 
 // GET /api/mentors
-exports.getAllMentors = async (req, res) => {
+export const getAllMentors = async (req, res) => {
   try {
     const { data, error } = await supabase.from('mentors').select('*').order('id', { ascending: false });
     if (error) throw error;
@@ -84,7 +85,7 @@ exports.getAllMentors = async (req, res) => {
 };
 
 // GET /api/mentors/:id
-exports.getMentorById = async (req, res) => {
+export const getMentorById = async (req, res) => {
   try {
     const { id } = req.params;
     if (!isValidId(id)) return sendError(res, 400, 'Invalid mentor id');

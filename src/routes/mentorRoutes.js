@@ -1,7 +1,8 @@
-const express = require('express');
+import express from 'express';
+import { authenticate } from '../utils/common.js';
+import * as c from '../controllers/mentorController.js';
+
 const router = express.Router();
-const { authenticate } = require('../utils/common');
-const c = require('../controllers/mentorController');
 
 router.use(authenticate);
 
@@ -10,4 +11,4 @@ router.put('/me', c.updateMyMentorProfile);
 router.get('/', c.getAllMentors);
 router.get('/:id', c.getMentorById);
 
-module.exports = router;
+export default router;
