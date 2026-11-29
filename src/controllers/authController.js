@@ -170,14 +170,14 @@ export const login = async (req, res, next) => {
 export const logout = async (req, res, next) => {
   try {
     // Revoke the session using Supabase Auth admin API.
-    // admin.signOut(jwt, scope) expects the active JWT access token, not a user UUID.
-    const token = req.token;
+    // signOut(uid) expects a user UUID (from the verified token), not a JWT string.
+    const userId = req.user?.id;
 
-    if (!token) {
+    if (!userId) {
       throw new ApiError(401, 'Unauthorized. Valid user authentication required.');
     }
 
-    const { error: signOutError } = await supabaseAdmin.auth.admin.signOut(token, 'global');
+    const { error: signOutError } = await supabaseAdmin.auth.admin.signOut(userId);
 
     if (signOutError) {
       // If session was already expired or revoked, still treat logout as successful

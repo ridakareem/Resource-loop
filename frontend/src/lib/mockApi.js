@@ -16,13 +16,13 @@ const seed = () => ({
   ],
   resources: [
     { id: "r1", owner_id: "u1", title: "Engineering Graphics drafter set", description: "Mini drafter, set squares, compass and scale. Used for two semesters, everything still works.", category: "drafting", condition: "Good", photo_url: null, created_at: ago(0.2) },
-    { id: "r2", owner_id: "u2", title: "Casio fx-991EX scientific calculator", description: "Works perfectly. Allowed in most internal exams. Comes with the cover.", category: "electronics", condition: "Like new", photo_url: null, created_at: ago(0.5) },
+    { id: "r2", owner_id: "u2", title: "Casio fx-991EX scientific calculator", description: "Works perfectly. Allowed in most internal exams. Comes with the cover.", category: "electronics", condition: "Good", photo_url: null, created_at: ago(0.5) },
     { id: "r3", owner_id: "u3", title: "Lab coat, size M (two available)", description: "Washed and pressed. Useful for chemistry and biology labs in first and second year.", category: "lab", condition: "Good", photo_url: null, created_at: ago(1) },
     { id: "r4", owner_id: "u5", title: "Data Structures and Algorithms in C", description: "Reema Thareja, second edition. A few highlighted pages, no torn sheets.", category: "textbooks", condition: "Good", photo_url: null, created_at: ago(1.4) },
-    { id: "r5", owner_id: "u4", title: "Surveying handwritten notes, full semester", description: "Neat notes for the whole syllabus with solved problems from past papers.", category: "notes", condition: "Like new", photo_url: null, created_at: ago(2) },
+    { id: "r5", owner_id: "u4", title: "Surveying handwritten notes, full semester", description: "Neat notes for the whole syllabus with solved problems from past papers.", category: "notes", condition: "Good", photo_url: null, created_at: ago(2) },
     { id: "r6", owner_id: "u2", title: "Arduino Uno with USB cable", description: "Original board, tested. Great for the microcontrollers lab.", category: "electronics", condition: "Good", photo_url: null, created_at: ago(2.5) },
     { id: "r7", owner_id: "u1", title: "Engineering Thermodynamics by P. K. Nag", description: "Fifth edition. Cover is worn, content is clean.", category: "textbooks", condition: "Fair", photo_url: null, created_at: ago(3) },
-    { id: "r8", owner_id: "u3", title: "Dissection kit", description: "Scalpel, forceps, scissors and probes in a zip case. Sterilised.", category: "lab", condition: "Like new", photo_url: null, created_at: ago(3.5) },
+    { id: "r8", owner_id: "u3", title: "Dissection kit", description: "Scalpel, forceps, scissors and probes in a zip case. Sterilised.", category: "lab", condition: "Good", photo_url: null, created_at: ago(3.5) },
     { id: "r9", owner_id: "u0", title: "Operating System Concepts (Silberschatz)", description: "Ninth edition. Good for the semester 5 OS course.", category: "textbooks", condition: "Good", photo_url: null, created_at: ago(4) },
     { id: "r10", owner_id: "u5", title: "Previous year question papers, CSE sems 3 to 6", description: "Scanned and printed, stapled by semester.", category: "notes", condition: "Good", photo_url: null, created_at: ago(5) },
     { id: "r11", owner_id: "u4", title: "Safety helmet and measuring tape (30 m)", description: "For site visits and the surveying camp.", category: "other", condition: "Good", photo_url: null, created_at: ago(6) },
@@ -188,7 +188,6 @@ export const mockApi = {
         const u = requireUser(load());
         return self(u);
       }),
-    logout: () => wait({ ok: true }),
   },
 
   profile: {

@@ -88,9 +88,9 @@ const formatResource = (row) => ({
 const attachSignedUrls = async (resources) => {
   return await Promise.all(
     resources.map(async (resource) => {
-      if (resource.photo_url) {
+      if (resource.photoUrl) {
         try {
-          resource.photo_signed_url = await getResourcePhotoSignedUrl(resource.photo_url, 3600);
+          resource.photo_signed_url = await getResourcePhotoSignedUrl(resource.photoUrl, 3600);
         } catch {
           resource.photo_signed_url = null;
         }
@@ -189,8 +189,8 @@ export const createResource = async (req, res, next) => {
 
     // 5. Return created resource with consistent JSON envelope
     const resource = formatResource(createdResource);
-    if (resource.photo_url) {
-      resource.photo_signed_url = await getResourcePhotoSignedUrl(resource.photo_url, 3600);
+    if (resource.photoUrl) {
+      resource.photo_signed_url = await getResourcePhotoSignedUrl(resource.photoUrl, 3600);
     }
     res.status(201).json({
       success: true,
@@ -211,7 +211,7 @@ export const createResource = async (req, res, next) => {
  */
 export const getAllResources = async (req, res, next) => {
   try {
-    const client = req.userClient || supabaseAdmin;
+    const client = supabaseAdmin;
 
     // 1. Initialize query on available resources, joining safe owner details.
     //    Column names below are fixed. User input is only bound as filter values.
@@ -309,7 +309,7 @@ export const getResourceById = async (req, res, next) => {
       throw new ApiError(400, 'Invalid resource ID. Must be a valid UUID.');
     }
 
-    const client = req.userClient || supabaseAdmin;
+    const client = supabaseAdmin;
 
     // 2. Fetch resource by id with owner details
     const { data: resource, error } = await client
@@ -350,8 +350,8 @@ export const getResourceById = async (req, res, next) => {
     }
 
     const resourceData = formatResource(resource);
-    if (resourceData.photo_url) {
-      resourceData.photo_signed_url = await getResourcePhotoSignedUrl(resourceData.photo_url, 3600);
+    if (resourceData.photoUrl) {
+      resourceData.photo_signed_url = await getResourcePhotoSignedUrl(resourceData.photoUrl, 3600);
     }
     res.status(200).json({
       success: true,
@@ -594,8 +594,8 @@ export const updateResource = async (req, res, next) => {
     }
 
     const resourceData = formatResource(updatedResource);
-    if (resourceData.photo_url) {
-      resourceData.photo_signed_url = await getResourcePhotoSignedUrl(resourceData.photo_url, 3600);
+    if (resourceData.photoUrl) {
+      resourceData.photo_signed_url = await getResourcePhotoSignedUrl(resourceData.photoUrl, 3600);
     }
     res.status(200).json({
       success: true,

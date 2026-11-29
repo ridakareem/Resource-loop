@@ -8,12 +8,12 @@ export default function Modal({ open, onClose, title, children }) {
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
-    ref.current?.querySelector("input, textarea, select, button")?.focus();
+    ref.current?.querySelector("input, textarea, select")?.focus();
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return (

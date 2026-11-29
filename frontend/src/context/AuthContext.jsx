@@ -34,15 +34,9 @@ export function AuthProvider({ children }) {
     return user;
   }, []);
 
-  const logout = useCallback(async () => {
-    try {
-      await api.auth.logout();
-    } catch {
-      // Ignore errors (e.g. already-expired token) — still clear locally
-    } finally {
-      clearToken();
-      setUser(null);
-    }
+  const logout = useCallback(() => {
+    clearToken();
+    setUser(null);
   }, []);
 
   const value = useMemo(

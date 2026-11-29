@@ -1,11 +1,11 @@
-const {
+import {
   supabase, OWNER_COLUMN, STATUS,
   sendSuccess, sendError, handleServerError,
-  getUserId, isValidId, isNonEmptyString,
-} = require('../utils/common');
+  getUserId, isValidId, isNonEmptyString,withRequestDetails,
+} from '../utils/common.js';
 
 // POST /api/requests
-exports.createRequest = async (req, res) => {
+export const createRequest = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { resource_id, message } = req.body || {};
@@ -49,21 +49,21 @@ exports.createRequest = async (req, res) => {
 };
 
 // GET /api/requests  (requests made by me)
-exports.getMyRequests = async (req, res) => {
+export const getMyRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { data, error } = await supabase
       .from('requests').select('*').eq('requester_id', userId)
       .order('created_at', { ascending: false });
     if (error) throw error;
-    return sendSuccess(res, 200, 'Your requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Your requests fetched successfully', await withRequestDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getMyRequests');
   }
 };
 
 // GET /api/requests/received  (requests for resources I own)
-exports.getReceivedRequests = async (req, res) => {
+export const getReceivedRequests = async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -79,14 +79,14 @@ exports.getReceivedRequests = async (req, res) => {
       .order('created_at', { ascending: false });
     if (error) throw error;
 
-    return sendSuccess(res, 200, 'Received requests fetched successfully', data);
+    return sendSuccess(res, 200, 'Received requests fetched successfully', await withRequestDetails(data));
   } catch (err) {
     return handleServerError(res, err, 'getReceivedRequests');
   }
 };
 
 // PATCH /api/requests/:id/status
-exports.updateRequestStatus = async (req, res) => {
+export const updateRequestStatus = async (req, res) => {
   try {
     const userId = getUserId(req);
     const { id } = req.params;

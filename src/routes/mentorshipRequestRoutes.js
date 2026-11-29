@@ -1,7 +1,8 @@
-const express = require('express');
+import express from 'express';
+import { authenticate } from '../utils/common.js';
+import * as c from '../controllers/mentorshipRequestController.js';
+
 const router = express.Router();
-const { authenticate } = require('../utils/common');
-const c = require('../controllers/mentorshipRequestController');
 
 router.use(authenticate);
 
@@ -10,4 +11,4 @@ router.get('/', c.getSentMentorshipRequests);
 router.get('/received', c.getReceivedMentorshipRequests);
 router.patch('/:id/status', c.updateMentorshipRequestStatus);
 
-module.exports = router;
+export default router;

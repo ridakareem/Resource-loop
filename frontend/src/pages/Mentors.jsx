@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { yearLabel } from "../lib/constants";
 import Avatar from "../components/Avatar";
 import Modal from "../components/Modal";
 import Field from "../components/Field";
@@ -22,7 +21,6 @@ export default function Mentors() {
   const [offer, setOffer] = useState({ subject: "", bio: "", availability: "" });
   const [showOffer, setShowOffer] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [deleting, setDeleting] = useState(null);
   const [formError, setFormError] = useState("");
 
   const load = (term = q) =>
@@ -55,27 +53,13 @@ export default function Mentors() {
     try {
       await api.mentorship.request(target.id, message.trim());
       setAsked((s) => new Set(s).add(target.id));
-      toast(`Request sent to ${target.user?.name.split(" ")[0]}.`);
+      toast(`Request sent to ${target.user?.name?.split(" ")[0] ?? "the mentor"}.`);
       setTarget(null);
       setMessage("");
     } catch (err) {
       setFormError(err.message);
     } finally {
       setBusy(false);
-    }
-  };
-
-  const deleteOffer = async (mentor) => {
-    if (!window.confirm("Remove your mentoring offer? This can't be undone.")) return;
-    setDeleting(mentor.id);
-    try {
-      await api.mentors.remove(mentor.id);
-      toast("Your mentoring offer has been removed.");
-      load();
-    } catch (err) {
-      toast(err.message || "Failed to remove offer.", "error");
-    } finally {
-      setDeleting(null);
     }
   };
 
@@ -133,23 +117,13 @@ export default function Mentors() {
                     <Avatar name={m.user?.name} />
                     <div className="min-w-0">
                       <p className="font-bold">{m.user?.name}</p>
-                      <p className="truncate text-sm text-ink-soft">{m.user?.department}, {yearLabel(m.user?.year)}</p>
                     </div>
                   </div>
                   <p className="mt-4 leading-relaxed text-ink/85">{m.bio}</p>
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-line pt-4">
                     <p className="text-sm text-ink-soft">Available: <span className="font-semibold text-ink">{m.availability || "Ask to arrange"}</span></p>
                     {mine ? (
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold text-ink-soft">Your offer</span>
-                        <button
-                          className="btn btn-ghost text-sm text-rose hover:bg-rose/10"
-                          disabled={deleting === m.id}
-                          onClick={() => deleteOffer(m)}
-                        >
-                          {deleting === m.id ? "Removing…" : "Delete"}
-                        </button>
-                      </div>
+                      <span className="text-sm font-semibold text-ink-soft">Your offer</span>
                     ) : !user ? (
                       <Link to="/login" state={{ from: "/mentors" }} className="btn btn-ghost">Log in to ask</Link>
                     ) : asked.has(m.id) ? (
@@ -165,7 +139,7 @@ export default function Mentors() {
         )}
       </div>
 
-      <Modal open={Boolean(target)} onClose={() => setTarget(null)} title={`Ask ${target?.user?.name.split(" ")[0] ?? ""} for help`}>
+      <Modal open={Boolean(target)} onClose={() => setTarget(null)} title={`Ask ${target?.user?.name?.split(" ")[0] ?? "the mentor"} for help`}>
         <form onSubmit={sendRequest} className="space-y-5">
           <p className="text-sm text-ink-soft">Subject: <span className="font-semibold text-ink">{target?.subject}</span></p>
           <Field label="Your message" hint="What do you want help with, and by when?">

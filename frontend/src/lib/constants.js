@@ -7,33 +7,13 @@ export const CATEGORIES = [
   { id: "other", label: "Other" },
 ];
 
-export const CONDITIONS = ["New", "Like new", "Good", "Fair"];
+export const CONDITIONS = ["New", "Good", "Fair"];
 
-export const DEPARTMENTS = [
-  "Computer Science",
-  "Information Technology",
-  "Electronics and Communication",
-  "Electrical Engineering",
-  "Mechanical Engineering",
-  "Civil Engineering",
-  "Biotechnology",
-  "Commerce and Management",
-  "Arts and Sciences",
-  "Other",
-];
-
-export const YEARS = [1, 2, 3, 4, 5];
 
 export const categoryLabel = (id) =>
   CATEGORIES.find((c) => c.id === id)?.label ?? "Other";
 
-export const yearLabel = (y) => {
-  const n = Number(y);
-  if (!n) return "";
-  const s = ["th", "st", "nd", "rd"];
-  const v = n % 100;
-  return `${n}${s[(v - 20) % 10] || s[v] || s[0]} year`;
-};
+
 
 export const initials = (name = "") =>
   name
