@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "../context/ToastContext";
-import { DEPARTMENTS, YEARS, timeAgo, yearLabel } from "../lib/constants";
+import { timeAgo } from "../lib/constants";
 import Avatar from "../components/Avatar";
 import Field from "../components/Field";
 import StatusBadge from "../components/StatusBadge";
@@ -29,7 +29,7 @@ function ProfileHeader() {
     e.preventDefault();
     setBusy(true);
     try {
-      const u = await api.profile.update({ name: form.name.trim(), department: form.department, year: Number(form.year), bio: form.bio || "" });
+      const u = await api.profile.update({ name: form.name.trim() });
       setUser(u);
       setEditing(false);
       toast("Profile updated.");
@@ -43,26 +43,9 @@ function ProfileHeader() {
   if (editing) {
     return (
       <form onSubmit={save} className="space-y-5 rounded-3xl border border-line bg-white p-6 sm:p-8">
-        <div className="grid gap-5 sm:grid-cols-[1.4fr_1.4fr_1fr]">
+        <div className="grid gap-5">
           <Field label="Name">{(id) => <input id={id} required className="input" value={form.name} onChange={set("name")} />}</Field>
-          <Field label="Department">
-            {(id) => (
-              <select id={id} className="input" value={form.department} onChange={set("department")}>
-                {DEPARTMENTS.map((d) => <option key={d}>{d}</option>)}
-              </select>
-            )}
-          </Field>
-          <Field label="Year">
-            {(id) => (
-              <select id={id} className="input" value={form.year} onChange={set("year")}>
-                {YEARS.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}
-              </select>
-            )}
-          </Field>
         </div>
-        <Field label="Short bio" hint="Up to 200 characters.">
-          {(id) => <textarea id={id} rows={3} maxLength={200} className="input resize-none" value={form.bio || ""} onChange={set("bio")} />}
-        </Field>
         <div className="flex justify-end gap-3">
           <button type="button" className="btn btn-ghost" onClick={() => { setForm(user); setEditing(false); }}>Cancel</button>
           <button className="btn btn-primary" disabled={busy}>{busy ? "Saving..." : "Save profile"}</button>
@@ -76,8 +59,6 @@ function ProfileHeader() {
       <Avatar name={user.name} size="h-20 w-20 text-2xl" />
       <div className="min-w-0 flex-1">
         <h1 className="text-3xl font-extrabold">{user.name}</h1>
-        <p className="mt-1 text-ink-soft">{user.department}, {yearLabel(user.year)}</p>
-        <p className="mt-3 max-w-2xl leading-relaxed text-ink/85">{user.bio || "Add a short bio so people know who they're exchanging with."}</p>
       </div>
       <button className="btn btn-ghost self-start" onClick={() => { setForm(user); setEditing(true); }}>Edit profile</button>
     </div>

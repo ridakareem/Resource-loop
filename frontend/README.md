@@ -46,15 +46,15 @@ src/
 ## What the backend must return (data shapes)
 
 ```
-user      {id, name, email, department, year, bio}
-resource  {id, title, description, category, condition, photo_url, created_at, owner:{id,name,department,year}}
+user      {id, name, email}
+resource  {id, title, description, category, condition, photo_url, created_at, owner:{id,name}}
 request   {id, message, status: "pending"|"accepted"|"declined", created_at,
            resource:{id,title,category,photo_url}, requester:{...}, owner:{...}}
-mentor    {id, subject, bio, availability, created_at, user:{id,name,department,year}}
+mentor    {id, subject, bio, availability, created_at, user:{id,name}}
 mentorship request {id, message, status, created_at, mentor:{id,subject,user}, requester:{...}}
 ```
 
-- Categories are the ids `textbooks, lab, drafting, electronics, notes, other`. Conditions: `New, Like new, Good, Fair`.
+- Categories are the ids `textbooks, lab, drafting, electronics, notes, other`. Conditions: `New, Good, Fair`.
 - Photo upload is `multipart/form-data` with field name `photo` (matches `multer` in the backend).
 - Errors: return JSON `{ "message": "..." }`. The UI shows that text to the user.
 - Once a request is accepted, include `email` on the other person's object so they can arrange pickup.

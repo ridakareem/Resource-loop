@@ -1,10 +1,10 @@
 // Real API client. Endpoint list = the contract to agree with the backend team.
 // All routes are relative to VITE_API_URL (default /api). Auth uses "Authorization: Bearer <JWT>".
 //
-//  POST   /auth/signup                 {name,email,password,department,year}  -> {token,user}
+//  POST   /auth/signup                 {name,email,password}  -> {token,user}
 //  POST   /auth/login                  {email,password}                       -> {token,user}
 //  GET    /auth/me                                                            -> user
-//  PUT    /users/me                    {name,department,year,bio}             -> user
+//  PUT    /users/me                    {name}                                 -> user
 //
 //  GET    /resources?q=&category=                                             -> resource[]
 //  GET    /resources/mine                                                     -> resource[]
